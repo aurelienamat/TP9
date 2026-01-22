@@ -16,14 +16,14 @@ noteseninfo;
 
 
 void afficher(noteseninfo* n, int nbeleve){
-	printf("Il y a %d eleve enregistre :\n", nbeleve+1);
+	printf("\nIl y a %d eleve enregistre :\n", nbeleve+1);
 	//AFFICHER LISTE ELEVE AVEC CHOIX
-	//REGLER NOMBRE ELEVE
 	for (int i = 0; i <= nbeleve; i++) {
-		printf("%d.%s\n",i, n[i].nom);
+		printf("\t->%d.%s\n",i+1, n[i].nom);
 		for (int j = 0; j < n[i].nbnotes; j++) {
 			printf("%f\n", n[i].note[j]);
 		}
+		printf("\n");
 	}
 }
 
@@ -35,19 +35,19 @@ void saisir(noteseninfo *n,int *nbeleve) {
 		printf("Erreur");
 	}
 	//SAISIE DU NOM ELEVE
-	printf("Nom eleve : ");
+	printf("\nNom eleve : ");
 	fgets(nomeleve, 10, stdin);
-	//Sortir le \n
+	//Sortir le \n de fgets
 	int i = 0;
 	while (nomeleve[i] != '\n' && nomeleve[i] != 0) {
 		i++;
 	}
 	nomeleve[i] = 0;
 	//Test si l'eleve existe déjà
-	printf("Nombre eleve : %d\n", *nbeleve);
+	//printf("Nombre eleve : %d\n", *nbeleve);
 	for (int i = 0; i <= *nbeleve; i++) {
-		printf("*nbeleve = %d,i = %d\n",*nbeleve,i);
-		printf("%s compare a %s\n", nomeleve, n[i].nom);
+		//printf("*nbeleve = %d,i = %d\n",*nbeleve,i);
+		//printf("%s compare a %s\n", nomeleve, n[i].nom);
 		if (strcmp(nomeleve, n[i].nom) == 0) {
 			printf("Ce nom existe deja\n");
 			alreadyExist = i;
@@ -60,10 +60,11 @@ void saisir(noteseninfo *n,int *nbeleve) {
 	if (alreadyExist == -1) {
 		*nbeleve = *nbeleve + 1;
 		strcpy(n[*nbeleve].nom, nomeleve);
-		printf("L eleve %s n existe pas, nous allons le cree.\nEntrez une note (entre 0 et 20)\n", n[*nbeleve].nom);
+		printf("L eleve %s n existe pas, nous allons le cree.\nEntrez une note (entre 0 et 20)\n(Negatif pour stopper)\n", n[*nbeleve].nom);
 		n[*nbeleve].nbnotes = 0;
 		float note;
 		do {
+			printf("-> ");
 			(void)scanf("%f", &note);
 			n[*nbeleve].note[n[*nbeleve].nbnotes] = note;
 			n[*nbeleve].nbnotes++;
@@ -76,19 +77,20 @@ void saisir(noteseninfo *n,int *nbeleve) {
 	//ELEVE EXISTE
 	else {
 		printf("l eleve %s a %d notes\n", n[numeleve].nom, n[numeleve].nbnotes);
-		printf("Entrez une note (entre 0 et 20)\n");
+		printf("Entrez une note (entre 0 et 20)\n(Negatif pour stopper)\n");
 		float note;
 		do {
+			printf("-> ");
 			(void)scanf("%f", &note);
 			n[numeleve].note[n[numeleve].nbnotes] = note;
 			n[numeleve].nbnotes++;
-			printf("nb note %d\n", n[numeleve].nbnotes);
+			//printf("nb note %d\n", n[numeleve].nbnotes);
 		} while (note > 0 && note < 21);
 		n[numeleve].nbnotes--;
 	}
 	//FIN ENTREZ NOTES
 	//CHOIX QUE FAIRE
-	printf("Fin de la saisie des notes\n");
+	printf("Fin de la saisie des notes\n\n");
 }
 /*------------------------------------------------------------------------------------ 
 							MAIN
@@ -98,6 +100,7 @@ int main()
 {
 	noteseninfo* n = NULL;
 	n = (noteseninfo*)malloc(18 * sizeof(noteseninfo));
+	//std::vector<noteseninfo> eleves;
 	int *nbeleve = NULL,choix;
 	nbeleve = (int*)malloc(sizeof(int));
 	if (n == NULL || nbeleve == NULL) {
@@ -107,7 +110,7 @@ int main()
 	*nbeleve = -1;
 	//printf("%d",*nbeleve);
 	do {
-		printf("Que voulez-vous faire ?\n1.Entrer des notes.\n2.Consulter des notes.\n");
+		printf("Que voulez-vous faire ?\n1.Entrer des notes.\n2.Consulter des notes.\nVotre choix -> ");
 		(void)scanf("%d", &choix);
 		// Vide le tampon jusqu'à la fin de la ligne
 		int c;
@@ -116,7 +119,7 @@ int main()
 		//choix = _getch();
 		if (choix == 1) {
 			saisir(n, nbeleve);
-			printf("Il y a %d eleve\n", *nbeleve);
+			//printf("Il y a %d eleve\n", *nbeleve);
 		}
 		else if (choix == 2) {
 			afficher(n, *nbeleve);
