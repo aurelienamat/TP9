@@ -28,7 +28,7 @@ void afficher(noteseninfo* n, int nbeleve){
 }
 
 void saisir(noteseninfo *n,int *nbeleve) {
-	int alreadyExist = -1;
+	int alreadyExist = -1, numeleve = 0;
 	char* nomeleve = NULL;
 	nomeleve = (char*)malloc(10 * sizeof(char));
 	if (nomeleve == NULL) {
@@ -51,7 +51,7 @@ void saisir(noteseninfo *n,int *nbeleve) {
 		if (strcmp(nomeleve, n[i].nom) == 0) {
 			printf("Ce nom existe deja\n");
 			alreadyExist = i;
-			*nbeleve = i;
+			numeleve = i;
 			break;
 		}
 	}
@@ -75,16 +75,16 @@ void saisir(noteseninfo *n,int *nbeleve) {
 	}
 	//ELEVE EXISTE
 	else {
-		printf("l eleve %s a %d notes\n", n[*nbeleve].nom, n[*nbeleve].nbnotes);
+		printf("l eleve %s a %d notes\n", n[numeleve].nom, n[numeleve].nbnotes);
 		printf("Entrez une note (entre 0 et 20)\n");
 		float note;
 		do {
 			(void)scanf("%f", &note);
-			n[*nbeleve].note[n[*nbeleve].nbnotes] = note;
-			n[*nbeleve].nbnotes++;
-			printf("nb note %d\n", n[*nbeleve].nbnotes);
+			n[numeleve].note[n[numeleve].nbnotes] = note;
+			n[numeleve].nbnotes++;
+			printf("nb note %d\n", n[numeleve].nbnotes);
 		} while (note > 0 && note < 21);
-		n[*nbeleve].nbnotes--;
+		n[numeleve].nbnotes--;
 	}
 	//FIN ENTREZ NOTES
 	//CHOIX QUE FAIRE
